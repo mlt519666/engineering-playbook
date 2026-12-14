@@ -1,5 +1,12 @@
 # 源项目扫描
 
+## 2026-12-14 三端业务与轻互动增量
+
+源码来源为[三端项目](https://github.com/mlt519666/charity-management-system)，功能77b67a0、文档2d4bdec。核对 apps 三端、package.json/pom.xml、23份迁移、LocalAccounts/LocalSessions、ProjectWorkflow、ChannelInbox/ChannelWorker、FundraisingShows/StageMusic、game.css/riverWorld及10个关键Git变更。扫描发现HTTP轮询与DB任务均已实现，Redis、独立MQ、全局限流与容量压测没有证据。
+
+细节、参数和证据边界见[案例](cases/three-portal-interaction.md)、[选型比较](adr/0005-three-portal-stack.md)。源码引用属于用户授权追溯，案例与代码骨架不含原始业务字段值、IP、账号、资质、客户数据或媒体文件。历史实时案例与本案例的测试范围及参数分别记录。
+
+
 ## 2026-12-14：实时 Web 项目增量
 
 来源 [pig-ong](https://github.com/mlt519666/pig-ong)，功能基线`fc658d2`；README关联提交`e243e98`不改变运行逻辑。核对源码、依赖、SQL、部署配置及重要Git差异，未修改线上游戏。

@@ -25,6 +25,10 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 | 阶段、历史冲突与验收契约 | templates/requirements/stage-and-contract.md |
 | 本地试玩/技能/属性/造型验收 | templates/frontend/local-game-contract.md |
 | 业务栈与资源并发 | adr/0001-architecture.md、adr/0002-concurrency.md |
+| 三端业务、Java/MySQL、轮询与媒体取舍 | adr/0005-three-portal-stack.md、cases/three-portal-interaction.md |
+| 复杂表单、登录深链接、场景与回放演进 | templates/frontend/business-scene.md、templates/frontend/scene-budget.mjs |
+| MySQL配额/审批/持久任务 | templates/backend-concurrency/transactional-workflow.md、templates/backend-concurrency/mysql-workflow.sql、templates/backend-concurrency/JdbcAllocation.java |
+| HTTP/HTTPS、公网/手机/制品与文档交付 | templates/delivery/business-release.md |
 | 实时Web栈与Git重构 | adr/0003-realtime-web.md、adr/0004-realtime-refactors.md |
 | 业务前端/实时前端Before→After | templates/frontend/README.md、templates/frontend/realtime-design.md |
 | Loading/Empty/Error与旧请求 | templates/frontend/async-state.mjs |
@@ -42,6 +46,7 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 
 - 先任务流再组件，页面骨架、场景渲染、输入、数据适配分离；视觉令牌有限且语义一致。可爱游戏配色不默认套用运营台。
 - Loading、Empty、Error、结果未知、待保存、已保存可区分。旧资源/旧轮响应不能覆盖当前状态；切账号取消旧请求。
+- 登录后同地址也需恢复挂载与原查询/hash；公开只读页可独立加载。令牌用可撤销过期策略，不把记住设备实现成明文密码缓存。Secure Cookie与HTTP能力分开验收。
 - 可逆偏好可乐观更新并回滚；支付、库存、扣分、奖励与持久结果必须权威确认。保持原有功能/造型/颜色/动作，不能以删除功能或改物理手感冒充网络优化。
 - CSS转向同时处理命中/弹层/可视视口；系统键盘方向不受网页完全控制。模拟视口不能代替真机。运动表现可插值，账本不能预测成功。
 
@@ -50,12 +55,15 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 - 入口鉴权/限流/包长与范围检查，应用校验资源归属，权威事务检查资格/容量/唯一性；UI隐藏不是权限。
 - 房间/轮次/主体/事件ID稳定且分离；单房单写者。状态可覆盖，技能保留边沿，交易与不可丢操作用可靠事件身份。不要随机cluster分配同房。
 - 不持锁调用外部服务；原子提交后缓存失效与通知。缓存非权威账本，内存排队非持久受理；队列有界，重试有期限、去重与失败状态。
+- 双人复核绑定被审版本并检查不同主体；低流量也需并发唯一约束。数据库任务处理本地副作用，与跨网络租约/fencing分开；没有实现的限流/Redis/MQ不得写成已有能力。
 - 物理步长、输入率、广播率、RAF分别设计；CPU/带宽/解析瓶颈测出后才扩进程、降频或改二进制。历史参数不作通用默认。
 - 不保存或输出明文密码/秘密。H5与Cookie信任边界明确；签名短期且绑定身份/房间。旧账号不因昵称相同合并。
 
 ## 验证与默认闭环
 
 每个收益记录来源、提交、环境、负载、计时起止、样本、P95/P99、错误和判定。区分源码、夹具、公网协议、浏览器与真机；没有同条件基线不写提升百分比。未测的P99/吞吐保留未测。
+
+像素量按DPR平方估算只能称理论绘制量变化，不能换算FPS。Range读取不代表媒体源端流式或低内存。新项目以明确SLO/负载和瓶颈决定升级，历史2核4GiB/连接池8/轮询1.9秒等不是通用承诺。
 
 先验证每条业务行为及其阶段，再测性能。路线设计/引用覆盖通过不等于产品执行通过；身份唯一领用、经济、造型、技能、排名口径与外部平台分别列验收，不能只用连接/结算测试代表全功能。
 

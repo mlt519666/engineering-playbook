@@ -14,6 +14,40 @@ jobs:
         with:
           python-version: '3.12'
       - run: bash -n scripts/bootstrap-repo.sh scripts/publish.sh
-      - run: node --test templates/frontend/async-state.test.mjs templates/backend-concurrency/realtime-primitives.test.mjs
+      - run: node --test templates/frontend/async-state.test.mjs templates/frontend/scene-budget.test.mjs templates/backend-concurrency/realtime-primitives.test.mjs
       - run: python -m unittest discover -s templates/backend-concurrency -p test_settlement.py
       - run: python scripts/check-prd-replay.py
+      - run: python scripts/check-playbook-links.py
+  mysql-example:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: playbook_ci_only
+          MYSQL_DATABASE: playbook_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -pplaybook_ci_only"
+          --health-interval=5s
+          --health-timeout=3s
+          --health-retries=30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download pinned JDBC driver
+        run: curl --fail --silent --show-error --retry 2 -o /tmp/mysql-connector.jar https://repo.maven.apache.org/maven2/com/mysql/mysql-connector-j/9.5.0/mysql-connector-j-9.5.0.jar
+      - name: Verify allocation transactions in isolated MySQL
+        env:
+          PLAYBOOK_JDBC_URL: jdbc:mysql://127.0.0.1:3306/playbook_test?sslMode=DISABLED&allowPublicKeyRetrieval=true
+          PLAYBOOK_DB_USER: root
+          PLAYBOOK_DB_PASSWORD: playbook_ci_only
+          PLAYBOOK_ISOLATED_DB: '1'
+        run: |
+          mkdir -p /tmp/playbook-classes
+          javac --release 21 -d /tmp/playbook-classes templates/backend-concurrency/JdbcAllocation.java templates/backend-concurrency/JdbcAllocationCheck.java
+          java -cp /tmp/playbook-classes:/tmp/mysql-connector.jar JdbcAllocationCheck templates/backend-concurrency/mysql-workflow.sql

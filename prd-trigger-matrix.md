@@ -1,5 +1,25 @@
 # PRD 三维触发路由
 
+## 三端业务与轻互动补充路由
+
+以下为[三端案例](cases/three-portal-interaction.md)带来的增量，按原句精度×风险/规模×模板匹配。数值为测量起点，不能当本案例已验证容量。
+
+| 精确词或模糊词 | 类型与需要确认的含义 | 小规模起点与量级分水岭 | 优先模板与禁用条件 |
+| --- | --- | --- | --- |
+| Vue、Java21、MySQL8、Three.js | 精确候选，先确认必须还是建议 | 继承正常现有栈；只在约束冲突或已证瓶颈时替换 | [ADR0005](adr/0005-three-portal-stack.md)，不能借模板静默改硬约束 |
+| 三个端、统一登录、多角色 | 模糊业务，确认入口/主体/岗位/资源归属 | 两个入口起即统一身份与服务端鉴权；多副本时重评Session共享 | [事务工作流](templates/backend-concurrency/transactional-workflow.md) |
+| 两人审核、另一人确认 | 精确行为，需不同审核主体与版本 | 从首次发布即需事务复查，任何规模都不许仅靠UI | 同上，发布快照不可覆盖原审核对象 |
+| 库存、余量、同人一次、防重复 | 模糊风险，需定义主体/资源/请求 | 两请求起即唯一键与事务；热点锁等待超预算再优化 | [MySQL骨架](templates/backend-concurrency/mysql-workflow.sql)、[JDBC](templates/backend-concurrency/JdbcAllocation.java) |
+| 回调、异步处理、稍后确认 | 混合词，区分已受理与完成 | 先用持久任务并测积压；若持续输入率大于消费率，评估批处理/MQ | [事务工作流](templates/backend-concurrency/transactional-workflow.md)，内存排队不得冒称持久受理 |
+| 实时在线、附近好友、共同观看 | 模糊体验，允许几秒传播还是要求低延迟 | 容忍秒级可轮询；如100客户端每周期k请求，约100k/周期秒数RPS，超读预算或SLO时评估SSE/WS | [业务场景](templates/frontend/business-scene.md)、已有实时模板 |
+| 丝滑、卡顿、低端手机 | 模糊，拆FPS、响应、网络、触控 | 首台目标真机就测帧耗时；DPR平方影响像素，不自动代表帧率 | [场景预算](templates/frontend/scene-budget.mjs)，纯DOM场景不应用WebGL参数 |
+| 记住密码、免登录、找回 | 模糊，确认浏览器密码管理与持久令牌 | 首次实现即定义撤销/过期；HTTP入口不能承诺Secure Cookie持久恢复 | [交付](templates/delivery/business-release.md)，禁止localStorage明文密码 |
+| 文件上传、配乐、回放、拖动进度 | 混合，确认文件数/大小/带宽/公开权限 | 小媒体可限额BLOB；达到堆/库/备份/出口预算则对象存储；Range不保证源端流式 | [ADR0005](adr/0005-three-portal-stack.md)及[前端](templates/frontend/business-scene.md) |
+| 清单准入、工号、一次性码 | 精确规则与模糊字段混合 | 单人注册即需事务领用、有效期与状态；批导入需二次校验 | [事务工作流](templates/backend-concurrency/transactional-workflow.md) |
+| 导入Excel、预览、重复行 | 行为词，确认错误粒度与全有全无 | 小文件同步预览；超过上传/内存/响应预算则分页预览或异步任务 | 同上，预览通过不保证确认时无并发冲突 |
+| 独立EXE、无环境、在线体验 | 交付硬约束，不能相互替代 | 离线分发核对内置运行时与首次启动；在线核对公网和长期URL | [交付](templates/delivery/business-release.md)，Docker源码包不能称无需环境EXE |
+
+
 三维为措辞精度、规模/SLO、候选模板。规模列是讨论起点，最终分水岭由测量或硬约束决定。
 
 **前置阶段判断**：先读[来源/阶段契约](templates/requirements/stage-and-contract.md)。表中「正式版/后续/可选」不自动成为本期交付；无账号、共享状态或后端业务写入的试玩可完全本地运行。使用最终实现作为经验，不倒推初版必须采用同样基础设施。

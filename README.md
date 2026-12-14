@@ -1,5 +1,25 @@
 # Engineering Playbook
 
+## 三端业务与轻互动增量
+
+2026-12-14 按[三端来源项目](https://github.com/mlt519666/charity-management-system#architecture--playbook)的依赖、事务实现和Git记录补充[案例](cases/three-portal-interaction.md)、[技术比较ADR0005](adr/0005-three-portal-stack.md)、[表单与3D前端](templates/frontend/business-scene.md)、[事务工作流](templates/backend-concurrency/transactional-workflow.md)和[交付模板](templates/delivery/business-release.md)。已有经验持续保留，采用时通过PRD三维路由匹配。
+
+```text
+adr/0005-three-portal-stack.md
+cases/three-portal-interaction.md
+templates/frontend/business-scene.md
+templates/frontend/scene-budget.mjs
+templates/backend-concurrency/transactional-workflow.md
+templates/backend-concurrency/mysql-workflow.sql
+templates/backend-concurrency/JdbcAllocation.java
+templates/backend-concurrency/JdbcAllocationCheck.java
+templates/delivery/business-release.md
+```
+
+量化收益分理论像素、历史单点功能观测和待测容量。源案例未测并发吞吐、P99或字节速率，不把另一项目的压测结论移用。Skill保存路由与红线，本库保存完整模板与证据。
+
+本轮[模板验证记录](cases/three-portal-template-validation.md)包含8项Node检查、2项既有SQLite账本测试及隔离MySQL的竞争/幂等/回滚验证。JDBC模板只提供事务机制，调用方仍须实现鉴权、限流、错误映射及备份。运行步骤见事务工作流模板。
+
 供人阅读、评审和维护的架构经验库。从 [来源项目](https://github.com/mlt519666/shiji-reservation#architecture--playbook) 提炼，示例使用通用资源、配额和凭证。
 
 2026-12-14 增补[猪猪 ONG 案例](cases/pig-ong.md)及[Git重构复盘](adr/0004-realtime-refactors.md)。本库维护详细文档与最小骨架；Agent Skill只负责触发、决策与索引。[原实时专项库](https://github.com/mlt519666/realtime-web-playbook)保留历史快照，后续新经验优先汇入本库。

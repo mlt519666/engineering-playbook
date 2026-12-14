@@ -19,6 +19,8 @@ description: 为轻量Web3D、多人互动、好友房、跨端账号和实时�
 | 阶段/历史冲突与完整功能验收 | templates/requirements/stage-and-contract.md、templates/frontend/local-game-contract.md |
 | 技术比较/重要Git演进 | adr/0003-realtime-web.md、adr/0004-realtime-refactors.md |
 | 前端、横屏、3D、状态反馈 | templates/frontend/realtime-design.md |
+| DOM表单与场景、媒体回放、DPR取舍 | templates/frontend/business-scene.md、templates/frontend/scene-budget.mjs |
+| 秒级轮询与真低延迟的分水岭 | adr/0005-three-portal-stack.md、cases/three-portal-interaction.md |
 | 权威房间、连接/背压、账本 | templates/backend-concurrency/realtime.md |
 | 同房重开与容量 | templates/backend-concurrency/room-flow.md、capacity-plan.md |
 | 案例证据与参数边界 | cases/pig-ong.md |

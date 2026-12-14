@@ -1,5 +1,7 @@
 # 后端并发模板
 
+事务审批、事件入箱、MySQL行锁或三端资料准入参考[事务工作流](transactional-workflow.md)、[MySQL DDL](mysql-workflow.sql)和[JDBC最小骨架](JdbcAllocation.java)。既有SQLite分配与账本示例用于另一持久化边界，不能仅改连接串就互换方言和锁语义。
+
 **What**　入口认证与有界调度 → 应用校验 → 持久事务 → 提交后失效与推送。实体用 principal、resource、allocation 和 ledger。资源与请求身份的组合唯一，凭证独立唯一。
 
 **Why**　公共读可共享，私人读按身份隔离。持久事务守住库存，短缓存和队列侧重降低重复负载。副作用不要先于数据库提交。异步跨服务需持久任务或发件箱、幂等消费及对账。

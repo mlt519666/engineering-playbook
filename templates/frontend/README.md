@@ -27,3 +27,6 @@ function actionState({ loading, pending, error, resource, receipt }) {
   return { label: "提交申请", disabled: false };
 }
 ```
+## 三端表单与业务场景增量
+
+遇到复杂登录、搜索侧栏、公开回放或3D场景与表单共存时，按[业务场景设计](business-scene.md)读Before/After、状态和禁用条件。通用旧请求门控仍使用 async-state.mjs，场景像素和配乐相位参考[scene-budget.mjs](scene-budget.mjs)。
