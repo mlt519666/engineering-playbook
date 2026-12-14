@@ -86,3 +86,5 @@ scripts/publish.sh
 ## 资源释放与审核退回
 
 [离散时段本地验证](cases/reviewable-capacity.md)与[ADR 0006](adr/0006-reviewable-capacity.md)补充可退回状态的并发验收。
+
+[周期分配与原生客户端测试分层](cases/local-workflow-matrix.md) · [ADR 0007](adr/0007-atomic-series.md)

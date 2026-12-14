@@ -69,3 +69,7 @@ java -cp /tmp/playbook-classes:/path/mysql-connector.jar JdbcAllocationCheck mys
 ### 释放后能否退回
 
 结合[分配](allocation.py)与[可退回审核](../../cases/reviewable-capacity.md)，逐条检查状态图的反向边。逐状态对照候选查询、事务复查、数据库约束。验证待审期间插入竞争申请、退回后再次提交与失败回滚。若已释放资源，不能直接恢复原占用，须按[退回语义](../../adr/0006-reviewable-capacity.md)决定是否重新分配。
+
+### 一次操作创建多条记录
+
+结合[分配示例](allocation.py)和[周期性案例](../../cases/local-workflow-matrix.md)，先确认产品允许逐条成功还是整组原子成功。后者要在中间记录注入错误，同时核对请求、首条记录与派生副作用均回滚。提交后重放须返回整组结果。跨系统使用边界见[ADR 0007](../../adr/0007-atomic-series.md)。
