@@ -65,3 +65,7 @@ HTTP入口验证身份、来源、大小与参数，应用层检查主体对资�
 javac --release 21 -d /tmp/playbook-classes JdbcAllocation.java JdbcAllocationCheck.java
 java -cp /tmp/playbook-classes:/path/mysql-connector.jar JdbcAllocationCheck mysql-workflow.sql
 ```
+
+### 释放后能否退回
+
+结合[分配](allocation.py)与[可退回审核](../../cases/reviewable-capacity.md)，逐条检查状态图的反向边。逐状态对照候选查询、事务复查、数据库约束。验证待审期间插入竞争申请、退回后再次提交与失败回滚。若已释放资源，不能直接恢复原占用，须按[退回语义](../../adr/0006-reviewable-capacity.md)决定是否重新分配。

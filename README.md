@@ -82,3 +82,7 @@ scripts/publish.sh
 ## 需求回放示例
 
 [拾集原始 PRD 三维路由回放](examples/shiji-prd-replay.md)，含逐条选型、前后端落地、验收证据和仍待确认的原文技术条款。
+
+## 资源释放与审核退回
+
+[离散时段本地验证](cases/reviewable-capacity.md)与[ADR 0006](adr/0006-reviewable-capacity.md)补充可退回状态的并发验收。
