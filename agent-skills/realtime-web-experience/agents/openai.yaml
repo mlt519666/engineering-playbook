@@ -1,0 +1,6 @@
+interface:
+  display_name: "实时 Web 工程经验"
+  short_description: "按约束选择轻量3D与多人同步方案，区分渲染网络瓶颈，并回填经过验证的项目经验"
+  default_prompt: "使用 $realtime-web-experience，按我的需求选择实时方案和模板，保留现有行为并验证性能。"
+policy:
+  allow_implicit_invocation: true

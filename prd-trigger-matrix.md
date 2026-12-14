@@ -22,3 +22,23 @@
 
 
 验收记录格式：来源/原句 → 条款类别 → 规模/SLO → 推荐与备选 → 偏离及确认 → 环境/版本 → 测量起止/阈值 → 证据链接与判定。判定采用通过、部分覆盖、未测、未通过。目标规模与低一档复测分别写。
+
+## 实时 Web 三维路由补充
+
+三维坐标为 **措辞类型 × 量级/风险分水岭 × 模板**。下面数字是新项目排查起点，不是已证明容量或自动升级阈值；用户硬SLO优先。无规模信息时先问/测，不能仅凭关键词上全套。
+
+| 自然语言/精确词 | 需求类型与澄清 | MVP简配 → 分水岭/大规模候选 | 模板 |
+| --- | --- | --- | --- |
+| 秒开、不卡、跟手 | 模糊；首屏/反馈/FPS/RTT分开 | 单入口缓存资源与即时反馈；目标60FPS意味着16.7ms预算，超过需剖析。首屏按目标设备测，不强定所有页面1秒 | [前端](templates/frontend/realtime-design.md) |
+| WebSocket、多人实时移动 | 精确候选；双向频率/人数/区域 | 约1–10活跃房先单进程测；到10/50/100房做阶梯，不自动认定单机可用。CPU、loopP99、带宽任一超预算再分房/分区 | [ADR0003](adr/0003-realtime-web.md)、[实时模板](templates/backend-concurrency/realtime.md) |
+| 实时协同、一起编辑 | 模糊；光标状态还是不可丢操作 | 光标最新覆盖；笔画/编辑需事件ID与恢复；2人同时改同对象即有冲突风险，不必等高并发才评估CRDT/OT或权威顺序 | [实时模板](templates/backend-concurrency/realtime.md) |
+| 高并发、P99、千人在线 | 混合；连接/活跃房/写入率不同 | 先测峰值写入与100→500→1000等计划档位；这些是目标档，不是原游戏实测。超过排队/失败预算再拆缓存、队列、房间或数据库 | [容量记录](templates/backend-concurrency/capacity-plan.md) |
+| 防重/防超卖、幂等键 | 混合；不可逆写 | 哪怕2个竞争请求也须数据库唯一约束/原子扣减；高写锁等待再分区/行锁库，不能等流量大才保证正确性 | [分配](templates/backend-concurrency/allocation.py)、[账本](templates/backend-concurrency/settlement.py) |
+| 再来一把、退出重登仍保存 | 模糊行为；公开房/轮次/事实边界 | 从第一轮就分roundId与sessionId；出现重试/断网即需幂等。多节点时加单写者目录与恢复 | [房间模板](templates/backend-concurrency/room-flow.md) |
+| 海量导出、十万行 | 模糊+规模；结果行数/字节/权限 | 小文件同步；约1万行先测内存/时限，接近预算即流式/异步任务；10万+不以单次内存全量查询为默认 | [业务后端](templates/backend-concurrency/README.md) |
+| 手机电脑、横屏、键盘跟着转 | 平台约束 | 首个目标手机即需真机；CSS适配后仍检系统键盘/全屏/触控，不以平板通过替代手机 | [前端](templates/frontend/realtime-design.md) |
+| 真3D、Unity、模型厚度 | 视觉目标/技术指定 | 少量程序化模型比较Three.js/Canvas；大量骨骼/编辑器管线/原生平台比较完整引擎；指定Unity先确认硬条款，不能默换 | [选型ADR](adr/0003-realtime-web.md) |
+| 跨入口同账号、旧密码 | 一致性硬行为 | 首两个入口即统一身份源；任何重名冲突禁止按昵称合并。跨区域/多库时需受控映射与迁移证据 | [实时后端](templates/backend-concurrency/realtime.md) |
+| 永久链接、免费服务器 | 可用性/成本意图 | MVP可低成本常驻实例；硬SLA、节点故障恢复或预算超限时评估高可用，不用临时隧道承诺长期服务 | [交付](templates/delivery/realtime-release.md) |
+
+不要把既有预约案例的20ms合批/连接池32，混成游戏40ms广播/HTTP2会话的统一参数。每次选择写What/Why/How、现实备选、代价、禁用条件与复验信号。

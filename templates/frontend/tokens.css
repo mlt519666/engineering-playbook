@@ -1,0 +1,28 @@
+/* 新项目视觉起点；需结合目标设备与品牌调整，不是已验收页面。 */
+:root {
+  --paper: #faf4eb;
+  --ink: #281c38;
+  --muted: #674e77;
+  --accent: #6b40cf;
+  --line: #ded0e9;
+  --radius: 16px;
+  --space: 8px;
+}
+.experience-panel {
+  box-sizing: border-box;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 3px 5px 0 var(--ink);
+  padding: clamp(12px, 2vw, 24px);
+  max-inline-size: min(48rem, calc(100vw - 24px));
+  max-block-size: calc(100dvh - 24px);
+  overflow: auto;
+}
+.experience-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.experience-actions button { min-block-size: 44px; padding: 8px 16px; }
+.experience-actions button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .experience-panel, .experience-actions button { animation: none; transition: none; }
+}

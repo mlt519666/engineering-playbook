@@ -1,5 +1,23 @@
 # 源项目扫描
 
+## 2026-12-14：实时 Web 项目增量
+
+来源 [pig-ong](https://github.com/mlt519666/pig-ong)，功能基线`fc658d2`；README关联提交`e243e98`不改变运行逻辑。核对源码、依赖、SQL、部署配置及重要Git差异，未修改线上游戏。
+
+| 检视入口 | 本轮发现 |
+| --- | --- |
+| dist/engine.js、game.js、arena3d.js、online.js、audio.js | 纯模拟、3D/DOM分工、触控、插值预测、接触修正、时间线音效 |
+| server/package.json、pnpm-lock.yaml | 实时运行依赖ws 8.23.1，Node24部署；无Redis/Kafka/二进制框架运行依赖 |
+| server/api.mjs、ecs-live.mjs、ecs-account-relay.mjs | 权威房间、事务结算、状态版本、检查点、HTTP2连接恢复 |
+| drizzle/0000..0008 SQL、local.mjs | SQL迁移、唯一键/触发器；实际SQLite适配不是Drizzle ORM |
+| compose.*、deploy/、wrangler.example.jsonc、taptap/build.mjs | Nginx/Compose、Workers/D1及兼容DurableObject路径，H5认证适配 |
+| unity/Packages/manifest.json | 原型/接入资料，不证明正式Web内核是Unity |
+| server/test-*.mjs、docs/taptap-qa-20261212.md | 六模式夹具、慢结算、H5鉴权、公网/浏览器证据；手机本轮实测未完成 |
+
+重要差异与What/Why/How见[ADR0004](adr/0004-realtime-refactors.md)，收益边界见[案例](cases/pig-ong.md)。历史开发文档存在过时频率/碰撞说明，不能覆盖当前源码。以下保留原预约项目扫描，不混用两项目的参数或压测成绩。
+
+## 预约业务原始扫描
+
 扫描依据为源项目提交 735a680 附近的代码、依赖和 Git 历史。
 
 | 范围 | 检视入口 | 工程要点 |

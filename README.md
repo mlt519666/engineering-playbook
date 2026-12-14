@@ -2,6 +2,45 @@
 
 供人阅读、评审和维护的架构经验库。从 [来源项目](https://github.com/mlt519666/shiji-reservation#architecture--playbook) 提炼，示例使用通用资源、配额和凭证。
 
+2026-12-14 增补[猪猪 ONG 案例](cases/pig-ong.md)及[Git重构复盘](adr/0004-realtime-refactors.md)。本库维护详细文档与最小骨架；Agent Skill只负责触发、决策与索引。[原实时专项库](https://github.com/mlt519666/realtime-web-playbook)保留历史快照，后续新经验优先汇入本库。
+
+## 实时 Web 增量模块
+
+```text
+adr/
+  0003-realtime-web.md          # What/Why/How、横向比较与禁用条件
+  0004-realtime-refactors.md    # Git演进与重构
+cases/pig-ong.md                # 基线与证据边界
+templates/
+  architecture-readme.md       # 双向关联区块
+  frontend/
+    realtime-design.md         # 视觉/状态规范与Before/After
+    tokens.css
+    async-state.mjs            # 迟到请求门控与状态反馈
+  backend-concurrency/
+    realtime.md                # 分层、缓存、锁、限流、参数
+    room-flow.md
+    capacity-plan.md
+    realtime-primitives.mjs     # 有界状态与动作边沿
+    settlement.py              # 幂等账本事务
+  delivery/realtime-release.md
+prd-trigger-matrix.md           # 措辞×量级/风险×模板
+agent-skills/
+  engineering-architecture/SKILL.md
+  realtime-web-experience/SKILL.md
+scripts/bootstrap-repo.sh       # git + gh建库
+MAINTENANCE.md                  # 默认复用与增量协议
+.github/workflows/validate.yml
+```
+
+已有仓库普通增量提交，不重复建库。另一账号初始化时，审查脱敏后运行 `bash scripts/bootstrap-repo.sh OWNER [REPOSITORY]`；需git、已登录gh与提交身份，已有origin或脏工作区则停止，不force push。当前电脑没有gh/Bash，未执行建库脚本；现有仓库使用普通Git更新。CI配置在Linux检查Shell语法，结果以运行记录为准。
+
+运行 `node --test templates/frontend/async-state.test.mjs templates/backend-concurrency/realtime-primitives.test.mjs` 与 `python -m unittest discover -s templates/backend-concurrency -p test_settlement.py`。本轮6项Node、2项Python检查通过；32次竞争重复结算只入账一次，是正确性检查而非容量压测。
+
+`agent-skills/`可安装到`~/.codex/skills/`。新项目默认参考依靠本机个人指令与Skill；不会监听其他机器。完成后按[维护协议](MAINTENANCE.md)回填验证过的结论，无需默认引入所有组件。
+
+[本次模板验证与失败修复记录](cases/playbook-validation-20261214.md)。
+
 ```text
 adr/0001-architecture.md
 adr/0002-concurrency.md
