@@ -1,0 +1,467 @@
+{
+  "source": {
+    "path": "examples/inputs/pig-ong-prd-v01.md",
+    "commit": "9d883fc187c339b49a0f92c9b0fda5fcac31ec21",
+    "original_path": "docs/PRD.md",
+    "git_blob": "06f7ab4f55a8ce5873b6271cf5b2e53a1e357377",
+    "sha256": "3b3c5c72c668becd1b96d6e062dd98501bc2d907c7a48841651ad99c81e1c9ba"
+  },
+  "method": "manual_single_agent_replay_not_blind; checker verifies provenance and coverage, not semantic accuracy",
+  "items": [
+    {
+      "id": "PG-001",
+      "line": 7,
+      "quote": "让第一次进来的玩家能在一局内学会「移动、用屁股顶、把对手顶出圈」。操作只有方向、螺旋冲和臭屁。硬质场地与软乎乎的猪猪形成反差，命中时用轻快音效、弹性变形和大字 ONG 表现冲击，眩晕使用小星星。",
+      "scope": "current",
+      "signal": "模糊体验+精确操作",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "DOM/Canvas2D+纯模拟+Pointer/键盘+WebAudio；软弹不自动选真3D",
+      "acceptance": "干净档首局能学习三种操作；命中弹性、字效、声音，眩晕星星可辨",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-002",
+      "line": 9,
+      "quote": "玩家可以直接练习，也可以领取猪猪、捏造型、参加 Ong 大赛、消耗或赚取饲料。体力和重量帮助玩家形成自己的养成路线。正式版的全服榜展示其他玩家累积将对手 Ong 出圈的次数。",
+      "scope": "mixed",
+      "signal": "当期玩法+未来全服",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "本机试玩与养成；正式全服榜单另阶段引入身份/数据库",
+      "acceptance": "本机流程可闭环；正式榜不读取可篡改本机分，未来项不冒充已交付",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-003",
+      "line": 15,
+      "quote": "| 进入 | 直接开打，或注册后领猪 | 原型提供试玩猪和本机昵称存档。正式版首次登录自动领一只猪，后续登录取回同一只 |",
+      "scope": "mixed",
+      "signal": "直接开打/原型/正式版",
+      "routes": [
+        "templates/requirements/stage-and-contract.md"
+      ],
+      "decision": "首版游客+本机profile；正式版首次领用按accountId唯一事务",
+      "acceptance": "无账号进入试玩；正式版重复登录/并发首领只有一只，跨端同一只",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-004",
+      "line": 16,
+      "quote": "| 整备 | 查看属性、领饲料、喂食、捏造型 | 保存造型后更新预览，下局使用保存的造型 |",
+      "scope": "current",
+      "signal": "整备动作",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "属性/喂食/捏形面板与模拟数据分离",
+      "acceptance": "保存预览变化且下一局一致，领取/喂食反馈可观察",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-005",
+      "line": 17,
+      "quote": "| 开战 | 拖动或按方向键，尝试螺旋冲和臭屁 | 屏幕显示双方体力、倒计时、臭屁状态、眩晕与命中反馈 |",
+      "scope": "current",
+      "signal": "输入与HUD",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "统一输入向量，DOM体力/时间/技能状态，Canvas碰撞反馈",
+      "acceptance": "拖动和方向键都能玩；v0.1倒计时/命中/眩晕HUD正确，现版不倒改",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-006",
+      "line": 18,
+      "quote": "| 结算 | 查看胜负，选择重开或打下一轮 | 更新出圈数、消耗状态与掉落。大赛三胜颁冠军奖励 |",
+      "scope": "current",
+      "signal": "结算/三胜",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "显式单局/赛事状态机，本机胜局与冠军奖励分开",
+      "acceptance": "重开不重复结算；第三胜奖励一次，普通胜局只计该次",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-007",
+      "line": 19,
+      "quote": "| 回访 | 继续上场、恢复或升级 | 取回当前造型、饲料、消耗状态与战绩 |",
+      "scope": "current",
+      "signal": "回访持久性",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "版本化本机profile存档，不强上服务器",
+      "acceptance": "刷新/关闭重进同浏览器取回造型、属性、饲料、消耗与战绩",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-008",
+      "line": 23,
+      "quote": "- 俯视角圆形擂台。猪猪身体中心越过边线即出局。双方同一模拟步出界，或 40 秒到点双方留在场上，判平。",
+      "scope": "current",
+      "signal": "场地/出界/计时规则",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "圆形二维场地；边界和模拟使用同一坐标",
+      "acceptance": "v0.1中心越界、同时越界、40秒双方在场判平；不回滚现版半身/无平局",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-009",
+      "line": 24,
+      "quote": "- 方向输入驱动屁股朝向移动方向，并以有限角速度转身。键鼠与触屏共享同一速度上限。触屏拖动约 27 CSS 像素即可达到满速。",
+      "scope": "current",
+      "signal": "方向/速度/转角参数",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "归一化意图和CSS到场地坐标转换",
+      "acceptance": "同时间键鼠触屏同上限，有限转身；约27CSS像素达满速按原型测",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-010",
+      "line": 25,
+      "quote": "- 只有己方屁股外侧接触并达到相对运动门槛时才触发 Ong 击退。对方头、身体、屁股均可成为受击部位。头和身体有碰撞壳和留缝，挤到对手会阻挡并产生物理挤压。",
+      "scope": "current",
+      "signal": "接触与攻击资格",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "头/身阻挡与屁股外侧攻击、相对速度门槛分开",
+      "acceptance": "各受击部位测试，头身不触发主动Ong、阻挡不穿模，压缩反馈可见",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-011",
+      "line": 26,
+      "quote": "- Space 或螺旋冲按钮触发短冲，长按让猪旋转并额外耗体力。触屏累计划过约 288° 可触发短冲。短冲的 Ong 击退更强，重猪承受的位移更小。",
+      "scope": "current",
+      "signal": "键盘/触摸/短冲",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "输入适配器保留按钮/空格/长按/累计转角行为",
+      "acceptance": "v0.1约288度短冲；长按耗体力；短冲击退强、重猪位移小；不套2.5/6.8秒现版",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-012",
+      "line": 27,
+      "quote": "- 每场每只猪只可释放一次臭屁。屁股方向约 86° 扇形，半径 145 场地单位，释放时判定一次。命中后眩晕 2 秒，期间禁止移动、转圈、主动攻击，原有惯性逐渐衰减。放空依然用掉次数。",
+      "scope": "current",
+      "signal": "次数/扇形/眩晕",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "技能参数属于版本数据，不复制通用冷却模板",
+      "acceptance": "每局一次，放空耗次；86度/145场地单位边界，2秒眩晕和禁止动作，惯性保留",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-013",
+      "line": 28,
+      "quote": "- 移动和转圈消耗局内体力。体力归零后失去移动、转圈和主动 Ong，仍会受击，并可释放本局尚未用掉的臭屁。",
+      "scope": "current",
+      "signal": "体力耗尽允许行为",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "体力状态与输入门控独立",
+      "acceptance": "v0.1耗尽禁止移动/旋转/主动Ong但仍受推且未用臭屁可放；与后来恢复机制分开",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-014",
+      "line": 29,
+      "quote": "- 人机练习单局计数。人机 Ong 大赛需要连续赢三只强度逐步上升的猪，平局或落败结束该轮大赛。每场出圈胜利计一次，第三胜另得冠军奖励。",
+      "scope": "current",
+      "signal": "三轮赛事",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "本地AI递加强度与赛事状态机，不需要真人匹配房",
+      "acceptance": "三胜冠军、普通出圈计数、平局/败局结束该赛事；重开无重复奖励",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-015",
+      "line": 33,
+      "quote": "下列数值为原型起点，试玩后可调整。",
+      "scope": "parameter",
+      "signal": "数值可调声明",
+      "routes": [
+        "templates/requirements/stage-and-contract.md"
+      ],
+      "decision": "参数集中版本化，区分原文原型起点与硬SLO",
+      "acceptance": "记录调参来源，不把18+2或消耗值升级为所有游戏默认",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-016",
+      "line": 37,
+      "quote": "| 体力等级 | 初始 1，最高 8。满状态局内体力为 18 + 2 × 等级，以持续移动秒数为基准 |",
+      "scope": "current",
+      "signal": "体力等级/公式",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "属性公式纯函数，等级与局内值分开",
+      "acceptance": "初1最高8，18+2×等级，等级极值/持续移动消耗时间可验证",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-017",
+      "line": 38,
+      "quote": "| 重量等级 | 初始 1，最高 8。基础重量为 10 + 等级。重量下降后更容易被推走 |",
+      "scope": "current",
+      "signal": "重量等级/击退",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "质量参与冲量，基础与消耗分开",
+      "acceptance": "初1最高8，基础10+等级；同冲量较轻位移更大",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-018",
+      "line": 39,
+      "quote": "| 状态损耗 | 每次完成对局消耗体力状态 10 点、重量状态 8 点，分别最低 35 和 40 |",
+      "scope": "current",
+      "signal": "局后消耗与下限",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "对局事件一次应用消耗，不复用后续0.5%磨损",
+      "acceptance": "v0.1每局体力状态-10/最低35，重量-8/最低40；重复结果不再扣",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-019",
+      "line": 40,
+      "quote": "| 饲料 | 首领 2 袋。每日按北京时间领取 2 袋。人机大赛冠军奖励 5 袋 |",
+      "scope": "current",
+      "signal": "首领/每日/冠军",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "本地profile和领奖日原型，正式时迁服务端可信时钟",
+      "acceptance": "首领2、每日北京时间2、冠军5，日期跨界/同日重试/换档；本机可改时不宣称防作弊",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-020",
+      "line": 41,
+      "quote": "| 恢复 | 1 袋同时恢复两项状态各 30 点，上限 100 |",
+      "scope": "current",
+      "signal": "恢复成本/上限",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "原子更新本机数据对象，不套库存抢号API",
+      "acceptance": "1袋恢复两项30、最高100；余额不足不扣出负数，刷新不丢",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-021",
+      "line": 42,
+      "quote": "| 升级 | 3 袋提升一项属性 1 级。基础属性等级和当前消耗状态分别记录 |",
+      "scope": "current",
+      "signal": "升级成本/等级上限",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "一次更新余额与目标等级，保留消耗状态",
+      "acceptance": "3袋升一项1级，初/顶级/不足饲料/重复点击验收，基础与当前消耗分开",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-022",
+      "line": 46,
+      "quote": "- 画框内展示可拖拽的紫色捏点，支持拉长和放大屁股。滑杆也可调整屁股长宽及螺旋尾巴圈数，另可选色和恢复初始形象。",
+      "scope": "current",
+      "signal": "捏点/滑杆/选色",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "参数化Canvas编辑与默认形象，先不用自由网格",
+      "acceptance": "拖捏点长宽/螺旋/颜色可见；恢复默认；映射到新局造型",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-023",
+      "line": 47,
+      "quote": "- 保存后的参数进入个人存档，开局时生成外观及对应屁股碰撞体。尺寸有限，以维持旋转手感、可读性与碰撞间距。战斗中抖动的视觉几何在碰撞壳内变化。",
+      "scope": "current",
+      "signal": "造型/碰撞一致性",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "存参数、统一生成外观和受限碰撞轮廓",
+      "acceptance": "尺寸极值/旋转/接触检测；抖动几何留在壳内，保存/刷新/新局一致",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-024",
+      "line": 48,
+      "quote": "- 后续可加多套造型、撤销重做和赛事形态限制。自由网格编辑可等到参数化版本的碰撞和竞技公平性验证完毕后再评估。",
+      "scope": "optional",
+      "signal": "后续可加/再评估",
+      "routes": [
+        "templates/requirements/stage-and-contract.md"
+      ],
+      "decision": "首版不强制自由网格、形态库、撤销重做和赛事限制",
+      "acceptance": "记录可选增强未实施不算首版缺陷；后续单独补公平性与极端轮廓验收",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-025",
+      "line": 54,
+      "quote": "| 身份与猪猪 | 游客与同浏览器昵称存档，一档一猪 | 可验证身份，每用户一猪，跨设备恢复 |",
+      "scope": "mixed",
+      "signal": "本次游客/正式身份",
+      "routes": [
+        "templates/requirements/stage-and-contract.md"
+      ],
+      "decision": "本机稳定profileId不等于服务端accountId；正式时统一身份源",
+      "acceptance": "本机一档一猪；正式可验证身份/一账号一猪/跨端恢复分别验",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-026",
+      "line": 55,
+      "quote": "| 对手 | 人机练习和三轮人机大赛 | 真人匹配、房间、赛季大赛 |",
+      "scope": "mixed",
+      "signal": "人机/未来真人赛季",
+      "routes": [
+        "templates/requirements/stage-and-contract.md"
+      ],
+      "decision": "原型本地AI；正式才WebSocket权威会话，赛季单独设计",
+      "acceptance": "首版练习与三轮AI；房间/真人匹配/赛季未来门禁，未完成不称上线",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-027",
+      "line": 56,
+      "quote": "| 榜单 | 本机所有存档按出圈数、冠军数、昵称排序 | 全服及赛季榜按认证真人有效对局出圈数排序 |",
+      "scope": "mixed",
+      "signal": "本机榜/正式有效真人",
+      "routes": [
+        "templates/requirements/stage-and-contract.md"
+      ],
+      "decision": "本机按出圈/冠军/昵称稳定排序；正式榜口径配置化",
+      "acceptance": "v0.1本机同分排序；正式认证真人有效局；后续允许陪练/好友计分不能混作原文",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-028",
+      "line": 57,
+      "quote": "| 饲料与造型 | 浏览器内保存，按设备当前时间确定领奖日期 | 服务端事务、服务器时间、跨设备同步 |",
+      "scope": "mixed",
+      "signal": "本机日期/正式服务端事务",
+      "routes": [
+        "templates/backend-concurrency/realtime.md"
+      ],
+      "decision": "本次浏览器存档和设备时钟；正式经济可信后才权威事务/服务器日界",
+      "acceptance": "本机刷新保留；正式同日重领/并发/跨设备不重复，模拟不代替服务端验证",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-029",
+      "line": 61,
+      "quote": "1. 无需注册，点击「开打」即可与人机移动并碰撞，能出现胜、负、平结算。",
+      "scope": "current",
+      "signal": "原文验收1",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "按历史版本验收入口，不修改现版登录门槛",
+      "acceptance": "v0.1无需注册开打、移动碰撞、胜负平三分支；本轮只规划不执行旧产品",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-030",
+      "line": 62,
+      "quote": "2. 用头或身体迎撞会被阻挡。屁股命中有 ONG 动效，重猪接受的击退速度更低。",
+      "scope": "current",
+      "signal": "原文验收2",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "接触与质量功能验收，不用FPS代替",
+      "acceptance": "头/身阻挡、屁股命中字效、同输入下重猪更难击退",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-031",
+      "line": 63,
+      "quote": "3. 臭屁放空也耗掉次数。命中有两秒眩晕与星星提示，下一局重新可用。",
+      "scope": "current",
+      "signal": "原文验收3",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "技能状态与视效时间线",
+      "acceptance": "放空耗次、命中2秒眩晕与星星、新局可用；现版1秒不据此判bug",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-032",
+      "line": 64,
+      "quote": "4. 造型保存后能在新局和刷新后看到。能使用默认造型。",
+      "scope": "current",
+      "signal": "原文验收4",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "存档适配和造型读取",
+      "acceptance": "造型默认可用，保存后新局和刷新可见；不是仅看接口200",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-033",
+      "line": 65,
+      "quote": "5. 对局后体力、重量状态下降。喂食可恢复，升级能抬高上限。同一存档同一天只可领一次日常饲料。",
+      "scope": "current",
+      "signal": "原文验收5",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "按本版本经济规则列边界",
+      "acceptance": "局后消耗、喂食恢复、升级上限、同档同日只领一次",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-034",
+      "line": 66,
+      "quote": "6. 连胜三轮获得冠军饲料与榜单记录。普通胜局只增加出圈数。",
+      "scope": "current",
+      "signal": "原文验收6",
+      "routes": [
+        "templates/frontend/local-game-contract.md"
+      ],
+      "decision": "区分胜局累计与第三胜奖",
+      "acceptance": "三连胜奖励和榜单记录，普通胜局只加出圈，结果重放不重复",
+      "product_verdict": "not_run_in_this_replay"
+    },
+    {
+      "id": "PG-035",
+      "line": 67,
+      "quote": "7. 正式联机版另验收重复登录发猪唯一、重复结算不多加分、不同设备看见同一数据、延迟和掉线可处理。",
+      "scope": "future",
+      "signal": "正式联机另验",
+      "routes": [
+        "templates/backend-concurrency/realtime.md"
+      ],
+      "decision": "未来正式期权威身份/领用/结算事务+状态同步，原型不提前部署",
+      "acceptance": "重复登录唯一猪、重复结算不多分、跨设备同数据、延迟/掉线恢复；原文未给P99门槛",
+      "product_verdict": "not_run_in_this_replay"
+    }
+  ]
+}

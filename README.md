@@ -41,6 +41,8 @@ MAINTENANCE.md                  # 默认复用与增量协议
 
 [本次模板验证与失败修复记录](cases/playbook-validation-20261214.md)。
 
+新增[猪猪ONG原始v0.1需求试跑](examples/pig-ong-prd-replay.md)：冻结原文35条，区分当期试玩/未来正式版/可选增强与原型参数。已据此修正“所有MVP默认配后端数据库”和遗漏业务功能验收的路由；`python scripts/check-prd-replay.py`检查来源与覆盖完整性，不冒称产品真机验证。
+
 ```text
 adr/0001-architecture.md
 adr/0002-concurrency.md

@@ -2,6 +2,8 @@
 
 三维为措辞精度、规模/SLO、候选模板。规模列是讨论起点，最终分水岭由测量或硬约束决定。
 
+**前置阶段判断**：先读[来源/阶段契约](templates/requirements/stage-and-contract.md)。表中「正式版/后续/可选」不自动成为本期交付；无账号、共享状态或后端业务写入的试玩可完全本地运行。使用最终实现作为经验，不倒推初版必须采用同样基础设施。
+
 | 需求词 | 类型与澄清 | MVP / 升级信号 | 路由 |
 | --- | --- | --- | --- |
 | 秒开、无感 | 模糊，拆首屏、状态切换、提交反馈 | 少量访问先懒加载和校时。状态同步挤占网关且要求 1 秒内时评估共享推送 | 前端 + 后端 |
@@ -42,3 +44,12 @@
 | 永久链接、免费服务器 | 可用性/成本意图 | MVP可低成本常驻实例；硬SLA、节点故障恢复或预算超限时评估高可用，不用临时隧道承诺长期服务 | [交付](templates/delivery/realtime-release.md) |
 
 不要把既有预约案例的20ms合批/连接池32，混成游戏40ms广播/HTTP2会话的统一参数。每次选择写What/Why/How、现实备选、代价、禁用条件与复验信号。
+
+## 本地原型与规则触发补充
+
+| 自然语言 | 阶段/风险分水岭 | 模板/验收 |
+| --- | --- | --- |
+| 人机试玩、无需注册、同浏览器存档 | 当前离线原型可DOM/Canvas+本机存储；正式跨端/经济可信时才加权威服务 | [本地互动](templates/frontend/local-game-contract.md) |
+| 弹性变形、小星星、大字反馈 | 先验视觉/音频，不代表真3D；「看见侧面厚度」才单列真空间约束 | [本地互动](templates/frontend/local-game-contract.md)、[3D设计](templates/frontend/realtime-design.md) |
+| 正式版、后续可加、原型起点可调整 | 从第一个条款就区分阶段与参数；不用单个未来词强上完整服务栈 | [阶段契约](templates/requirements/stage-and-contract.md) |
+| 首次领用唯一、每日一次、保存后刷新 | 即使低流量也须幂等/日界/恢复；原型本机验证不等于正式身份和服务端时钟 | [功能契约](templates/frontend/local-game-contract.md)、[业务事务](templates/backend-concurrency/README.md) |

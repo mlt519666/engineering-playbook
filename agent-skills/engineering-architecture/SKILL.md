@@ -9,8 +9,10 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 
 ## 三维决策树
 
+0. **来源与阶段**：先冻结原始PRD提交/日期，区分本期必须、未来正式版、可选增强与可调参数；混合表按列拆。当期无共享状态/业务写入时允许无后端、无数据库。后续已确认变更覆盖旧条款；冲突不明则标待确认，不用历史验收回改现有功能。先推导再对照代码，避免照最终架构倒推初版。
+
 1. **措辞**：摘录PRD原句与章节。区分精确技术/行为约束和模糊意图。把「秒开」拆为首屏/反馈，把「实时」拆为通知/可覆盖状态/不可丢操作，把「高并发」拆为在线/到达率/活跃会话/热点写。需求硬约束与建议实现冲突要记录偏离，不能静默替换。
-2. **量级与风险**：记录设备、区域、预算、资源/会话人数、频率、包大小、写入率、帧预算、P95/P99和持久性。小MVP优先单服务关系库；读放大先合并读取；写热点先事务与锁等待；实时先分离物理/网络/渲染时钟。2个竞争写就须保证唯一性，不能等高并发才防重。数值档位是测试起点不是容量承诺。
+2. **量级与风险**：记录设备、区域、预算、资源/会话人数、频率、包大小、写入率、帧预算、P95/P99和持久性。确需共享业务持久化时，小MVP优先评估单服务关系库；读放大先合并读取；写热点先事务与锁等待；实时先分离物理/网络/渲染时钟。2个竞争写就须保证唯一性，不能等高并发才防重。数值档位是测试起点不是容量承诺。
 3. **模板**：按下表只读相关内容。比较推荐与至少一个现实备选，给出What/Why/How、代价、When NOT to Use及复验信号；无适用模板时独立设计，不生搬硬套。
 
 ## 路径索引
@@ -20,6 +22,8 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 | 需求 | 仓库相对路径 |
 | --- | --- |
 | PRD词语×量级/风险×模板 | prd-trigger-matrix.md |
+| 阶段、历史冲突与验收契约 | templates/requirements/stage-and-contract.md |
+| 本地试玩/技能/属性/造型验收 | templates/frontend/local-game-contract.md |
 | 业务栈与资源并发 | adr/0001-architecture.md、adr/0002-concurrency.md |
 | 实时Web栈与Git重构 | adr/0003-realtime-web.md、adr/0004-realtime-refactors.md |
 | 业务前端/实时前端Before→After | templates/frontend/README.md、templates/frontend/realtime-design.md |
@@ -28,6 +32,7 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 | 实时、背压、连接、恢复 | templates/backend-concurrency/realtime.md |
 | 同房多轮/容量验收 | templates/backend-concurrency/room-flow.md、capacity-plan.md |
 | 来源证据与冲突 | source-audit.md、cases/pig-ong.md、examples/shiji-prd-replay.md |
+| 原始游戏PRD回放 | examples/pig-ong-prd-replay.md |
 | 发布/README溯源 | templates/delivery/realtime-release.md、templates/architecture-readme.md |
 | 新增/合并/废弃/同步 | MAINTENANCE.md |
 
@@ -51,5 +56,7 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 ## 验证与默认闭环
 
 每个收益记录来源、提交、环境、负载、计时起止、样本、P95/P99、错误和判定。区分源码、夹具、公网协议、浏览器与真机；没有同条件基线不写提升百分比。未测的P99/吞吐保留未测。
+
+先验证每条业务行为及其阶段，再测性能。路线设计/引用覆盖通过不等于产品执行通过；身份唯一领用、经济、造型、技能、排名口径与外部平台分别列验收，不能只用连接/结算测试代表全功能。
 
 用户已要求新项目默认参考、完成后自动回填已验证经验并同步其自有经验仓库，无需再次提醒。按MAINTENANCE：先案例后共同模板，脱敏、测示例、查链接、fetch后最小提交普通push；同步项目README与安装副本。不能force或覆盖未提交修改。凭据/冲突/测试失败时停止相关同步并报告，不能宣称成功。此约定不授权公开私密资料或发布业务生产。
