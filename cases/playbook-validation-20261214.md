@@ -12,3 +12,5 @@
 最初测试在Windows清理临时目录时报数据库文件仍被占用。原因是Python `with sqlite3.connect(...)` 管事务提交/回滚，并不关闭连接。修为 `contextlib.closing` 显式关闭，重跑通过。新SQLite代码要分别管理事务与连接生命周期；不能靠忽略清理错误掩盖泄漏。
 
 两个Skill的frontmatter校验通过；正文分别55与32行，低于300行；本地Markdown相对链接检查通过。建库脚本因本机缺少gh/Bash未执行真实新建库；提供Linux CI语法检查配置，CI是否通过以运行结果为准。未把示例检查冒称生产功能或性能验收。
+
+GitHub Linux [CI运行49285592800](https://github.com/mlt519666/engineering-playbook/actions/runs/49285592800) 已确认成功：`bash -n`检查两个发布脚本、6项Node测试、2项Python测试全部通过。对应提交`855c157`。Shell语法通过不等于已实际通过gh创建新仓库；本次对既有仓库进行普通增量push。
