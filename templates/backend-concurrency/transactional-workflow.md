@@ -73,3 +73,7 @@ java -cp /tmp/playbook-classes:/path/mysql-connector.jar JdbcAllocationCheck mys
 ### 一次操作创建多条记录
 
 结合[分配示例](allocation.py)和[周期性案例](../../cases/local-workflow-matrix.md)，先确认产品允许逐条成功还是整组原子成功。后者要在中间记录注入错误，同时核对请求、首条记录与派生副作用均回滚。提交后重放须返回整组结果。跨系统使用边界见[ADR 0007](../../adr/0007-atomic-series.md)。
+
+### 退款与分配
+
+参考[回执案例](../../cases/monotone-allocation.md)。写入时固定费率版本，测试退款后总和守恒、逐分单调性、重复回执、部分失败回滚和结算后追收。仅在舍入与参与方约束满足时采用[两级取整](../../adr/0008-cumulative-allocation.md)。

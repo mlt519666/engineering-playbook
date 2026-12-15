@@ -88,3 +88,5 @@ scripts/publish.sh
 [离散时段本地验证](cases/reviewable-capacity.md)与[ADR 0006](adr/0006-reviewable-capacity.md)补充可退回状态的并发验收。
 
 [周期分配与原生客户端测试分层](cases/local-workflow-matrix.md) · [ADR 0007](adr/0007-atomic-series.md)
+
+[三方累计净额分配](cases/monotone-allocation.md)与[取整边界](adr/0008-cumulative-allocation.md)。
