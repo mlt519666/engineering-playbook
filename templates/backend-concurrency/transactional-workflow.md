@@ -77,3 +77,7 @@ java -cp /tmp/playbook-classes:/path/mysql-connector.jar JdbcAllocationCheck mys
 ### 退款与分配
 
 参考[回执案例](../../cases/monotone-allocation.md)。写入时固定费率版本，测试退款后总和守恒、逐分单调性、重复回执、部分失败回滚和结算后追收。仅在舍入与参与方约束满足时采用[两级取整](../../adr/0008-cumulative-allocation.md)。
+
+### 验证应用入口和字段投影
+
+使用[HTTP 回环验证案例](../../cases/scoped-dashboard-http.md)补充函数竞争测试。分别核对客户端收到的业务冲突、无响应或解析失败、库中最终行数。批量读取或缓存后重复做字段级与行级权限检查，覆盖同一主体状态改变、时限跨越和账号停用。详见[快照适用条件](../../adr/0009-scoped-snapshot.md)。

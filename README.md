@@ -90,3 +90,5 @@ scripts/publish.sh
 [周期分配与原生客户端测试分层](cases/local-workflow-matrix.md) · [ADR 0007](adr/0007-atomic-series.md)
 
 [三方累计净额分配](cases/monotone-allocation.md)与[取整边界](adr/0008-cumulative-allocation.md)。
+
+[多角色批读与 HTTP 回环验证](cases/scoped-dashboard-http.md) · [受限快照选择](adr/0009-scoped-snapshot.md)。
