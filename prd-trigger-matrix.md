@@ -73,3 +73,7 @@
 | 弹性变形、小星星、大字反馈 | 先验视觉/音频，不代表真3D；「看见侧面厚度」才单列真空间约束 | [本地互动](templates/frontend/local-game-contract.md)、[3D设计](templates/frontend/realtime-design.md) |
 | 正式版、后续可加、原型起点可调整 | 从第一个条款就区分阶段与参数；不用单个未来词强上完整服务栈 | [阶段契约](templates/requirements/stage-and-contract.md) |
 | 首次领用唯一、每日一次、保存后刷新 | 即使低流量也须幂等/日界/恢复；原型本机验证不等于正式身份和服务端时钟 | [功能契约](templates/frontend/local-game-contract.md)、[业务事务](templates/backend-concurrency/README.md) |
+
+## 多角色流程组合
+
+“秒开、大目录、并抢、重复提交”先拆读写、身份基数、冲突代价与成功正文速率。单机低写量先用事务与有限快照，多机写入或尾延迟超过目标时验证共享存储与背压。见[专项矩阵](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/prd-trigger-matrix.md) 和 [计量案例](cases/workflow-transfer.md)。

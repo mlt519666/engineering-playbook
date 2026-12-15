@@ -98,3 +98,7 @@ scripts/publish.sh
 [公开体验与共享账号隔离](cases/isolated-visitor.md) · [ADR 0011](adr/0011-visitor-scope.md)
 
 [有限邀约与唯一接单](cases/bounded-offers.md) · [ADR 0012](adr/0012-bounded-offers.md)
+
+## 多角色流程专项库
+
+[触发路由](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/prd-trigger-matrix.md) · [前端演进](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/templates/frontend/README.md) · [并发骨架](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/templates/backend-concurrency/README.md) · [测量案例](cases/workflow-transfer.md) · [ADR 0013](adr/0013-workflow-transfer.md)

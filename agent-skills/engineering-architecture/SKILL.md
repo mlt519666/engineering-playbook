@@ -72,3 +72,7 @@ description: 在新软件项目规划、PRD技术选型、前后端架构设计�
 ## 跨项目组合复用
 
 按任务组合三端权限与审批、实时案例的旧响应隔离、预约案例的容量与幂等。预约和小程序可再对照安装的 project-experience。遇到可退回状态先查 cases/reviewable-capacity.md 和 adr/0006-reviewable-capacity.md，检查释放后是否需要重新分配。静态展示与普通问答跳过。
+
+## 多角色业务流程
+
+遇到审批、抢占、跨端预约、离线召回、角色隔离或大目录读写，按需调用 workflow-architecture。未安装时查[专项入口](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/agent-skills/workflow-architecture/SKILL.md)。只选命中模块。数据速率口径查 cases/workflow-transfer.md 与 adr/0013-workflow-transfer.md。
