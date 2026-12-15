@@ -96,3 +96,5 @@ scripts/publish.sh
 [大目录扩容与分页验证](cases/directory-scale.md) · [ADR 0010](adr/0010-directory-scale.md)
 
 [公开体验与共享账号隔离](cases/isolated-visitor.md) · [ADR 0011](adr/0011-visitor-scope.md)
+
+[有限邀约与唯一接单](cases/bounded-offers.md) · [ADR 0012](adr/0012-bounded-offers.md)
