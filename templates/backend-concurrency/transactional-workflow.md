@@ -1,5 +1,7 @@
 # 审批 额度与持久事件模板
 
+可独立验收的分段任务另见[分段履约案例](../../cases/partial-release.md)。同时验证请求重放和当前步骤有效性。每次提交后应满足初始预留等于累计确认、累计退回与剩余占用之和。提前结束只释放剩余，需终验的任务另按[决策边界](../../adr/0014-partial-release.md)处理。
+
 来源为[三端案例](../../cases/three-portal-interaction.md)，与既有[分配模板](allocation.py)、[账本模板](settlement.py)共享数据库权威与幂等原则。此文件补充MySQL/JDBC及工作流场景，不重复另一案例的SQLite参数。
 
 ## What

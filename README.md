@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[分段履约与余额释放](cases/partial-release.md) · [ADR 0014](adr/0014-partial-release.md) · [事务工作流](templates/backend-concurrency/transactional-workflow.md)
+
 ## 三端业务与轻互动增量
 
 2026-12-14 按[三端来源项目](https://github.com/mlt519666/charity-management-system#architecture--playbook)的依赖、事务实现和Git记录补充[案例](cases/three-portal-interaction.md)、[技术比较ADR0005](adr/0005-three-portal-stack.md)、[表单与3D前端](templates/frontend/business-scene.md)、[事务工作流](templates/backend-concurrency/transactional-workflow.md)和[交付模板](templates/delivery/business-release.md)。已有经验持续保留，采用时通过PRD三维路由匹配。
