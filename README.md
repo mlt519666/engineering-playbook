@@ -92,3 +92,5 @@ scripts/publish.sh
 [三方累计净额分配](cases/monotone-allocation.md)与[取整边界](adr/0008-cumulative-allocation.md)。
 
 [多角色批读与 HTTP 回环验证](cases/scoped-dashboard-http.md) · [受限快照选择](adr/0009-scoped-snapshot.md)。
+
+[大目录扩容与分页验证](cases/directory-scale.md) · [ADR 0010](adr/0010-directory-scale.md)
