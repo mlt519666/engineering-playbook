@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[可达性与布局修订](cases/layout-revision.md) · [ADR 0015](adr/0015-layout-revision.md)
+
 [分段履约与余额释放](cases/partial-release.md) · [ADR 0014](adr/0014-partial-release.md) · [事务工作流](templates/backend-concurrency/transactional-workflow.md)
 
 ## 三端业务与轻互动增量
