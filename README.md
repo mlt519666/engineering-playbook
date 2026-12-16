@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[逐项确认与一次交付](cases/ordered-lines.md) · [ADR 0021](adr/0021-ordered-lines.md)
+
 [在途与陈列库存](cases/delivery-inventory.md) · [ADR 0020](adr/0020-delivery-inventory.md)
 
 [第一人称工位连续性](cases/continuous-view.md) · [ADR 0019](adr/0019-continuous-view.md)
