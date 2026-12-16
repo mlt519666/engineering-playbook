@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[在途与陈列库存](cases/delivery-inventory.md) · [ADR 0020](adr/0020-delivery-inventory.md)
+
 [第一人称工位连续性](cases/continuous-view.md) · [ADR 0019](adr/0019-continuous-view.md)
 
 [直接操作与拖动验收](cases/spatial-commit.md) · [ADR 0018](adr/0018-spatial-commit.md)
