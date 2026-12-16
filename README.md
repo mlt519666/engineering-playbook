@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[交接状态与动画恢复](cases/timed-handoff.md) · [ADR 0017](adr/0017-timed-handoff.md)
+
 [逐件交付与整单支付](cases/batch-custody.md) · [ADR 0016](adr/0016-batch-custody.md)
 
 [可达性与布局修订](cases/layout-revision.md) · [ADR 0015](adr/0015-layout-revision.md)
