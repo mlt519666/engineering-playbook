@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[直接操作与拖动验收](cases/spatial-commit.md) · [ADR 0018](adr/0018-spatial-commit.md)
+
 [交接状态与动画恢复](cases/timed-handoff.md) · [ADR 0017](adr/0017-timed-handoff.md)
 
 [逐件交付与整单支付](cases/batch-custody.md) · [ADR 0016](adr/0016-batch-custody.md)
