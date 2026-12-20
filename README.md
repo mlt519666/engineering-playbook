@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[实操教学与工位校验](cases/guided-store.md) · [ADR 0027](adr/0027-guided-store.md)
+
 [轮询与账号切换](cases/save-session.md) · [ADR 0026](adr/0026-save-session.md)
 
 [服务动作与销售归属](cases/staff-sales.md) · [ADR 0025](adr/0025-staff-sales.md)
