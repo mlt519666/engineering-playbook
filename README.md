@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[拿样与成交](cases/accepted-offer.md) · [ADR 0024](adr/0024-accepted-offer.md)
+
 [场景触发与章节推进](cases/scene-story.md) · [ADR 0023](adr/0023-scene-story.md)
 
 [双人设施互动](cases/paired-visits.md) · [ADR 0022](adr/0022-paired-visits.md)
