@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[轮询与账号切换](cases/save-session.md) · [ADR 0026](adr/0026-save-session.md)
+
 [服务动作与销售归属](cases/staff-sales.md) · [ADR 0025](adr/0025-staff-sales.md)
 
 [拿样与成交](cases/accepted-offer.md) · [ADR 0024](adr/0024-accepted-offer.md)
