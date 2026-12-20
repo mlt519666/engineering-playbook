@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[服务动作与销售归属](cases/staff-sales.md) · [ADR 0025](adr/0025-staff-sales.md)
+
 [拿样与成交](cases/accepted-offer.md) · [ADR 0024](adr/0024-accepted-offer.md)
 
 [场景触发与章节推进](cases/scene-story.md) · [ADR 0023](adr/0023-scene-story.md)
