@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[双人设施互动](cases/paired-visits.md) · [ADR 0022](adr/0022-paired-visits.md)
+
 [逐项确认与一次交付](cases/ordered-lines.md) · [ADR 0021](adr/0021-ordered-lines.md)
 
 [在途与陈列库存](cases/delivery-inventory.md) · [ADR 0020](adr/0020-delivery-inventory.md)
