@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[场景触发与章节推进](cases/scene-story.md) · [ADR 0023](adr/0023-scene-story.md)
+
 [双人设施互动](cases/paired-visits.md) · [ADR 0022](adr/0022-paired-visits.md)
 
 [逐项确认与一次交付](cases/ordered-lines.md) · [ADR 0021](adr/0021-ordered-lines.md)
