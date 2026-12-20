@@ -1,5 +1,7 @@
 # Engineering Playbook
 
+[手机操作与触屏回放](cases/phone-practice.md) · [ADR 0028](adr/0028-phone-practice.md)
+
 [实操教学与工位校验](cases/guided-store.md) · [ADR 0027](adr/0027-guided-store.md)
 
 [轮询与账号切换](cases/save-session.md) · [ADR 0026](adr/0026-save-session.md)
