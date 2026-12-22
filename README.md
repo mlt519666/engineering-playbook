@@ -140,3 +140,5 @@ scripts/publish.sh
 [高成本操作的独立教学](cases/isolated-practice.md)
 
 [真实工位教学与触屏验收](cases/live-station-guide.md)
+
+[手机预览的临时分发与保存边界](cases/mobile-trial-delivery.md)
