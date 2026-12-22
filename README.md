@@ -134,3 +134,5 @@ scripts/publish.sh
 [触发路由](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/prd-trigger-matrix.md) · [前端演进](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/templates/frontend/README.md) · [并发骨架](https://github.com/mlt519666/workflow-engineering-playbook/blob/13905505acc1db90ed2a61a7f8fee34df8c777cb/templates/backend-concurrency/README.md) · [测量案例](cases/workflow-transfer.md) · [ADR 0013](adr/0013-workflow-transfer.md)
 
 [离线试玩与激励回执边界](cases/preview-reward-boundary.md)
+
+[网页试玩分段验收与备用入口](cases/preview-region-checks.md)
