@@ -138,3 +138,5 @@ scripts/publish.sh
 [网页试玩分段验收与备用入口](cases/preview-region-checks.md)
 
 [高成本操作的独立教学](cases/isolated-practice.md)
+
+[真实工位教学与触屏验收](cases/live-station-guide.md)
