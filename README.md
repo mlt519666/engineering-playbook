@@ -136,3 +136,5 @@ scripts/publish.sh
 [离线试玩与激励回执边界](cases/preview-reward-boundary.md)
 
 [网页试玩分段验收与备用入口](cases/preview-region-checks.md)
+
+[高成本操作的独立教学](cases/isolated-practice.md)
