@@ -144,3 +144,5 @@ scripts/publish.sh
 [手机预览的临时分发与保存边界](cases/mobile-trial-delivery.md)
 
 [弱网启动资源重试](cases/mobile-boot-retry.md)
+
+- [角色服装破面与远近档检查](cases/character-skinning-review.md)
