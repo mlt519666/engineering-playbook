@@ -147,3 +147,4 @@ scripts/publish.sh
 
 - [角色服装破面与远近档检查](cases/character-skinning-review.md)
 - [3D 店铺的首屏资源、库存和可视空间](cases/storefront-assets-and-stock.md)
+- [3 秒内轻量 3D 进店、高清接续与陈列细修](cases/first-playable-floor.md)
