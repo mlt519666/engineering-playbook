@@ -170,3 +170,5 @@ scripts/publish.sh
 [弹窗重开时保护商品预览](cases/dialog-reopen-preview.md)
 
 [H5 发布模型与启动分卷验证](cases/h5-glb-startup.md)
+
+[展示权限与成交明细](cases/preview-and-settlement.md) · [ADR 0031](adr/0031-preview-and-settlement.md)
