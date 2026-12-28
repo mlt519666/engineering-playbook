@@ -166,3 +166,5 @@ scripts/publish.sh
 [后场动线迁移、可合批倒角家具与多楼层切层回收](cases/backhouse-bevel-multifloor.md)
 
 [教程后体验与进度恢复](cases/post-tutorial-trial.md)
+
+[弹窗重开时保护商品预览](cases/dialog-reopen-preview.md)
