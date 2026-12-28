@@ -152,3 +152,5 @@ scripts/publish.sh
 [陈列与顾客占用](cases/stock-and-basket.md) · [ADR 0030](adr/0030-stock-and-basket.md)
 
 [模拟经营中的跨日复购](cases/repeat-sale.md)
+
+[嵌套实例合并与同帧对照](cases/nested-instances.md)
