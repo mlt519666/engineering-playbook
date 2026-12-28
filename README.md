@@ -160,3 +160,5 @@ scripts/publish.sh
 [骨骼角色远景索引与验收](cases/index-only-lod.md)
 
 [室内合批与无扩展设备](cases/interior-draw-budget.md)
+
+[显存预算、贴图压缩与低配 WebGL 稳定性](cases/vram-texture-low-end.md)
