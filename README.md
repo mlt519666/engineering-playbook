@@ -162,3 +162,5 @@ scripts/publish.sh
 [室内合批与无扩展设备](cases/interior-draw-budget.md)
 
 [显存预算、贴图压缩与低配 WebGL 稳定性](cases/vram-texture-low-end.md)
+
+[后场动线迁移、可合批倒角家具与多楼层切层回收](cases/backhouse-bevel-multifloor.md)
