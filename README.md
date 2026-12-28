@@ -168,3 +168,5 @@ scripts/publish.sh
 [教程后体验与进度恢复](cases/post-tutorial-trial.md)
 
 [弹窗重开时保护商品预览](cases/dialog-reopen-preview.md)
+
+[H5 发布模型与启动分卷验证](cases/h5-glb-startup.md)
