@@ -150,3 +150,5 @@ scripts/publish.sh
 - [3 秒内轻量 3D 进店、高清接续与陈列细修](cases/first-playable-floor.md)
 
 [陈列与顾客占用](cases/stock-and-basket.md) · [ADR 0030](adr/0030-stock-and-basket.md)
+
+[模拟经营中的跨日复购](cases/repeat-sale.md)
