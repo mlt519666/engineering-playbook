@@ -156,3 +156,5 @@ scripts/publish.sh
 [嵌套实例合并与同帧对照](cases/nested-instances.md)
 
 [每日目标按顾客付款计数](cases/paid-item-goals.md)
+
+[骨骼角色远景索引与验收](cases/index-only-lod.md)
