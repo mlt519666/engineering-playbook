@@ -154,3 +154,5 @@ scripts/publish.sh
 [模拟经营中的跨日复购](cases/repeat-sale.md)
 
 [嵌套实例合并与同帧对照](cases/nested-instances.md)
+
+[每日目标按顾客付款计数](cases/paid-item-goals.md)
