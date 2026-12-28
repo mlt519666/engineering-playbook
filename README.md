@@ -158,3 +158,5 @@ scripts/publish.sh
 [每日目标按顾客付款计数](cases/paid-item-goals.md)
 
 [骨骼角色远景索引与验收](cases/index-only-lod.md)
+
+[室内合批与无扩展设备](cases/interior-draw-budget.md)
