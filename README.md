@@ -172,3 +172,5 @@ scripts/publish.sh
 [H5 发布模型与启动分卷验证](cases/h5-glb-startup.md)
 
 [展示权限与成交明细](cases/preview-and-settlement.md) · [ADR 0031](adr/0031-preview-and-settlement.md)
+
+[回包丢失与游客存档](cases/lost-reply-and-guest-save.md) · [ADR 0032](adr/0032-lost-reply.md)
