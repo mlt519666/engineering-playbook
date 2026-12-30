@@ -174,3 +174,5 @@ scripts/publish.sh
 [展示权限与成交明细](cases/preview-and-settlement.md) · [ADR 0031](adr/0031-preview-and-settlement.md)
 
 [回包丢失与游客存档](cases/lost-reply-and-guest-save.md) · [ADR 0032](adr/0032-lost-reply.md)
+
+[双人界面评审与局部验证](cases/scoped-ui-review.md) · [ADR 0033](adr/0033-scoped-ui-review.md)
